@@ -38,7 +38,7 @@ export class HomePage {
   private toastCtrl = inject(ToastController);
   private modalCtrl = inject(ModalController);
 
-  pantalla = '0';
+  pantalla = signal('0');
   expresion = signal('');
   historial = signal<Operacion[]>([]);
   siguienteId = 1;
@@ -48,23 +48,25 @@ export class HomePage {
   esperandoSegundoNumero = false;
 
   agregarDigito(digito: string): void {
+    const actual = this.pantalla();
+
     if (digito === '.') {
       if (this.esperandoSegundoNumero) {
-        this.pantalla = '0.';
+        this.pantalla.set('0.');
         this.esperandoSegundoNumero = false;
         return;
       }
-      if (!this.pantalla.includes('.')) {
-        this.pantalla += '.';
+      if (!actual.includes('.')) {
+        this.pantalla.set(actual + '.');
       }
       return;
     }
 
-    if (this.pantalla === '0' || this.esperandoSegundoNumero) {
-      this.pantalla = digito;
+    if (actual === '0' || this.esperandoSegundoNumero) {
+      this.pantalla.set(digito);
       this.esperandoSegundoNumero = false;
     } else {
-      this.pantalla += digito;
+      this.pantalla.set(actual + digito);
     }
   }
 
@@ -74,18 +76,17 @@ export class HomePage {
     }
     this.esperandoSegundoNumero = false;
 
-    if (this.pantalla.length > 1) {
-      this.pantalla = this.pantalla.slice(0, -1);
-      if (this.pantalla === '-') {
-        this.pantalla = '0';
-      }
+    const actual = this.pantalla();
+    if (actual.length > 1) {
+      const recortado = actual.slice(0, -1);
+      this.pantalla.set(recortado === '-' ? '0' : recortado);
     } else {
-      this.pantalla = '0';
+      this.pantalla.set('0');
     }
   }
 
   borrarMemoria(): void {
-    this.pantalla = '0';
+    this.pantalla.set('0');
     this.valorAnterior = null;
     this.operador = '';
     this.esperandoSegundoNumero = false;
@@ -98,7 +99,7 @@ export class HomePage {
       this.calcular();
     }
 
-    this.valorAnterior = Number(this.pantalla);
+    this.valorAnterior = Number(this.pantalla());
     this.operador = op;
     this.esperandoSegundoNumero = true;
     this.expresion.set(`${this.valorAnterior} ${op}`);
@@ -110,7 +111,7 @@ export class HomePage {
     }
 
     const a = this.valorAnterior;
-    const b = Number(this.pantalla);
+    const b = Number(this.pantalla());
     let resultado = 0;
 
     if (this.operador === '+') {
@@ -139,14 +140,14 @@ export class HomePage {
 
     this.guardarHistorial(detalle, String(limpio));
     this.expresion.set(`${detalle} =`);
-    this.pantalla = String(limpio);
+    this.pantalla.set(String(limpio));
     this.valorAnterior = null;
     this.operador = '';
     this.esperandoSegundoNumero = true;
   }
 
   raizCuadrada(): void {
-    const actual = Number(this.pantalla);
+    const actual = Number(this.pantalla());
     if (actual < 0) {
       this.mostrarToast('No se puede calcular raíz de un número negativo', 'danger');
       return;
@@ -157,7 +158,7 @@ export class HomePage {
 
     this.guardarHistorial(detalle, String(limpio));
     this.expresion.set(`${detalle} =`);
-    this.pantalla = String(limpio);
+    this.pantalla.set(String(limpio));
     this.valorAnterior = null;
     this.operador = '';
     this.esperandoSegundoNumero = true;
@@ -182,7 +183,7 @@ export class HomePage {
 
     const { data, role } = await modal.onWillDismiss();
     if (role === 'usar' && data !== null) {
-      this.pantalla = data;
+      this.pantalla.set(String(data));
       this.esperandoSegundoNumero = false;
       this.mostrarToast('Resultado cargado del historial', 'success');
     } else if (role === 'limpiar') {
