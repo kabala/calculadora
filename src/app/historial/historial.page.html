@@ -1,0 +1,40 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Historial de operaciones</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <p>Toca una operación guardada para enviar su resultado a la pantalla.</p>
+
+  <ion-list>
+    @for (op of historial; track op.id) {
+      <ion-item button (click)="usarResultado(op.resultado)">
+        <ion-label>
+          <h2>{{ op.detalle }}</h2>
+          <p>Toca para reutilizar</p>
+        </ion-label>
+        <ion-note slot="end">= {{ op.resultado }}</ion-note>
+      </ion-item>
+    } @empty {
+      <ion-item>
+        <ion-label>No hay operaciones registradas</ion-label>
+      </ion-item>
+    }
+  </ion-list>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar class="ion-padding-horizontal">
+    <ion-button
+      expand="block"
+      color="danger"
+      fill="outline"
+      [disabled]="historial.length === 0"
+      (click)="limpiarHistorial()"
+    >
+      Borrar historial
+    </ion-button>
+    <ion-button expand="block" (click)="cerrar()">Cerrar</ion-button>
+  </ion-toolbar>
+</ion-footer>

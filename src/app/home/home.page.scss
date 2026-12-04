@@ -1,0 +1,38 @@
+.calculadora-contenedor {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.barra-superior {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.expresion {
+  font-size: 15px;
+}
+
+.contador-badge {
+  margin-left: 6px;
+}
+
+.pantalla-input {
+  font-size: 26px;
+  font-weight: 600;
+  text-align: right;
+  margin-bottom: 16px;
+}
+
+.teclado {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.teclado ion-button {
+  margin: 0;
+  height: 52px;
+  font-size: 18px;
+}

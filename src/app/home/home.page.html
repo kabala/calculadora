@@ -1,0 +1,64 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Calculadora Básica</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="calculadora-contenedor">
+    <div class="barra-superior">
+      <ion-note class="expresion">{{ expresion() || 'Lista para calcular' }}</ion-note>
+      <ion-button size="small" fill="outline" shape="round" (click)="abrirHistorial()">
+        Historial
+        <ion-badge color="primary" class="contador-badge">{{ historial().length }}</ion-badge>
+      </ion-button>
+    </div>
+
+    <ion-input
+      class="pantalla-input"
+      label="Resultado"
+      labelPlacement="stacked"
+      fill="outline"
+      [(ngModel)]="pantalla"
+      [readonly]="true"
+    ></ion-input>
+
+    <div class="teclado">
+      <!-- Fila 1: Memoria, borrar dígito, raíz y potencia -->
+      <ion-button expand="block" color="danger" (click)="borrarMemoria()">CE</ion-button>
+      <ion-button expand="block" color="warning" (click)="borrarDigito()">&lt;-</ion-button>
+      <ion-button expand="block" color="secondary" (click)="raizCuadrada()">√</ion-button>
+      <ion-button expand="block" color="secondary" (click)="seleccionarOperacion('^')">x^y</ion-button>
+
+      <!-- Fila 2 -->
+      <ion-button expand="block" fill="outline" (click)="agregarDigito('7')">7</ion-button>
+      <ion-button expand="block" fill="outline" (click)="agregarDigito('8')">8</ion-button>
+      <ion-button expand="block" fill="outline" (click)="agregarDigito('9')">9</ion-button>
+      <ion-button expand="block" color="primary" (click)="seleccionarOperacion('/')">÷</ion-button>
+
+      <!-- Fila 3 -->
+      <ion-button expand="block" fill="outline" (click)="agregarDigito('4')">4</ion-button>
+      <ion-button expand="block" fill="outline" (click)="agregarDigito('5')">5</ion-button>
+      <ion-button expand="block" fill="outline" (click)="agregarDigito('6')">6</ion-button>
+      <ion-button expand="block" color="primary" (click)="seleccionarOperacion('*')">×</ion-button>
+
+      <!-- Fila 4 -->
+      <ion-button expand="block" fill="outline" (click)="agregarDigito('1')">1</ion-button>
+      <ion-button expand="block" fill="outline" (click)="agregarDigito('2')">2</ion-button>
+      <ion-button expand="block" fill="outline" (click)="agregarDigito('3')">3</ion-button>
+      <ion-button expand="block" color="primary" (click)="seleccionarOperacion('-')">−</ion-button>
+
+      <!-- Fila 5 -->
+      <ion-button expand="block" fill="outline" (click)="agregarDigito('0')">0</ion-button>
+      <ion-button expand="block" fill="outline" (click)="agregarDigito('.')">.</ion-button>
+      <ion-button expand="block" color="success" (click)="calcular()">=</ion-button>
+      <ion-button expand="block" color="primary" (click)="seleccionarOperacion('+')">+</ion-button>
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-title size="small">Calculadora Ionic</ion-title>
+  </ion-toolbar>
+</ion-footer>
